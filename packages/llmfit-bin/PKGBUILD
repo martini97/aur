@@ -1,0 +1,25 @@
+# Copied-From: https://aur.archlinux.org/packages/llmfit-bin
+# Maintainer: <agustinballesteros04@gmail.com>
+# NOTE: upstream AUR is at 1.1.6; this repo tracks the current release v1.1.7.
+pkgname=llmfit-bin
+_pkgname=llmfit
+pkgver=1.1.7
+pkgrel=1
+pkgdesc="CLI tool to tell which LLM models will run best on your hardware"
+arch=('x86_64')
+url="https://github.com/AlexsJones/llmfit"
+license=('MIT')
+depends=('glibc')
+options=('!debug' '!strip')
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+
+source=("${_pkgname}-${pkgver}-linux.tar.gz::https://github.com/AlexsJones/llmfit/releases/download/v${pkgver}/${_pkgname}-v${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
+sha256sums=('959eeb1f8d8f22e2207809489a0218ca1a4c89ae0c0aef88af8b6649dba20227')
+
+package() {
+  cd "${srcdir}/llmfit-v${pkgver}-x86_64-unknown-linux-gnu"
+
+  install -Dm755 llmfit "${pkgdir}/usr/bin/llmfit"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
+}

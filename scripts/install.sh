@@ -12,6 +12,7 @@ packages=(
     claude-code
     cursor-cli
     slack-desktop
+    llmfit-bin
 )
 
 for pkg in "${packages[@]}"; do
