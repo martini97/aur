@@ -11,6 +11,7 @@ packages=(
     opencode-bin
     claude-code
     cursor-cli
+    slack-desktop
 )
 
 for pkg in "${packages[@]}"; do
