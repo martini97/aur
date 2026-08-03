@@ -4,16 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PACKAGES_DIR="$SCRIPT_DIR/../packages"
 
-packages=(
-    paru-bin
-    librewolf-bin
-    shellcheck-bin
-    opencode-bin
-    claude-code
-    cursor-cli
-    slack-desktop
-    llmfit-bin
-)
+mapfile -t packages < <(grep -Ev '^\s*(#|$)' "$SCRIPT_DIR/packages.list")
 
 for pkg in "${packages[@]}"; do
   pkg_dir="$PACKAGES_DIR/$pkg"

@@ -36,6 +36,8 @@ packages/<pkg>/   one directory per package
   *.patch         source patch, if any
   other files     only what the PKGBUILD's source= requires
 scripts/install.sh  builds & installs packages in dependency order
+scripts/check-updates.sh  reports packages behind the AUR (or ahead of it)
+scripts/packages.list  the package list, in install order (single source)
 packages/.gitignore ignores everything except PKGBUILD and required build files
 ```
 
@@ -44,13 +46,27 @@ git-ignored.
 
 ## Install
 
-`scripts/install.sh` walks an explicit, ordered `packages` array and runs
-`makepkg --syncdeps --install` for each. The order matters when packages
-depend on each other; new packages go at the end.
+`scripts/install.sh` reads the ordered `scripts/packages.list` and runs
+`makepkg --syncdeps --install` for each package. The order matters when
+packages depend on each other; new packages go at the end.
 
 ```sh
 ./scripts/install.sh
 ```
+
+## Checking for updates
+
+`scripts/check-updates.sh` reads the same `scripts/packages.list`, compares
+each local `pkgver`/`epoch` against the AUR RPC API, and prints a line per
+package:
+
+- `OK` — matches the AUR.
+- `OUTDATED` — a newer version exists on the AUR; bump the PKGBUILD (and
+  re-verify checksums). Exit code 1.
+- `AHEAD` — local is newer than the AUR (deliberate, e.g. llmfit-bin tracks
+  the current upstream release). Exit code 0.
+
+It also flags AUR packages that are themselves marked out-of-date upstream.
 
 ## Adding a package
 
@@ -59,5 +75,5 @@ depend on each other; new packages go at the end.
    source files into `packages/<pkg>/`.
 3. If the package needs non-PKGBUILD files tracked, whitelist them in
    `packages/.gitignore`.
-4. Append the package name to the `packages` array in `scripts/install.sh`.
+4. Append the package name to `scripts/packages.list`.
 5. Verify with `makepkg --printsrcinfo` and commit.
