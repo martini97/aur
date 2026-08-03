@@ -8,6 +8,7 @@ packages=(
     paru-bin
     librewolf-bin
     shellcheck-bin
+    opencode-bin
 )
 
 for pkg in "${packages[@]}"; do
