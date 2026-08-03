@@ -9,6 +9,7 @@ packages=(
     librewolf-bin
     shellcheck-bin
     opencode-bin
+    claude-code
 )
 
 for pkg in "${packages[@]}"; do
