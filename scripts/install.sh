@@ -5,7 +5,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PACKAGES_DIR="$SCRIPT_DIR/../packages"
 
 packages=(
-  paru-bin
+    paru-bin
+    librewolf-bin
 )
 
 for pkg in "${packages[@]}"; do

@@ -2,3 +2,9 @@
 !.gitignore
 !*/
 !PKGBUILD
+!*.install
+!default192x192.png
+!librewolf.desktop
+src/
+pkg/
+source/
