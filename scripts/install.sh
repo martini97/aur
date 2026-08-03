@@ -7,6 +7,7 @@ PACKAGES_DIR="$SCRIPT_DIR/../packages"
 packages=(
     paru-bin
     librewolf-bin
+    shellcheck-bin
 )
 
 for pkg in "${packages[@]}"; do
