@@ -10,6 +10,7 @@ packages=(
     shellcheck-bin
     opencode-bin
     claude-code
+    cursor-cli
 )
 
 for pkg in "${packages[@]}"; do

@@ -5,6 +5,8 @@
 !*.install
 !default192x192.png
 !librewolf.desktop
+!Cursor-TOS
+!update-pkgver.sh
 src/
 pkg/
 source/
